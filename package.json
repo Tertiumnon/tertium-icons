@@ -2,7 +2,6 @@
   "name": "@tertium/icons",
   "version": "0.0.1",
   "description": "Free svg and font icons by Vit Tertiumnon",
-  "main": "demo.html",
   "scripts": {
     "build": "bun tools/build-font.mjs",
     "test": "bun tools/check-font.mjs",
@@ -29,6 +28,18 @@
     "url": "https://github.com/Tertiumnon/tertium-icons/issues"
   },
   "homepage": "https://github.com/Tertiumnon/tertium-icons",
+  "files": [
+    "svg",
+    "fonts",
+    "style.css",
+    "demo.html",
+    "demo-files",
+    "licenses",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "devDependencies": {
     "fonteditor-core": "^2.6.3",
     "svg2ttf": "^6.1.0",

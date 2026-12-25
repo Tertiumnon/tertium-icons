@@ -39,7 +39,8 @@ check(ttf.readInt16BE(hhea + 4) === 960 && ttf.readInt16BE(hhea + 6) === -64, 'h
 const maxp = t.maxp.off;
 const numGlyphs = ttf.readUInt16BE(maxp + 4);
 
-// codepoints from style.css must be covered by the ttf cmap (format 4, platform 3)
+// codepoints from style.css must be covered by the ttf cmap (format 4 and 12,
+// platforms 0 and 3; svg2ttf emits both for dense and sparse ranges)
 const style = readFileSync(join(root, 'style.css'), 'utf8');
 const cps = [...style.matchAll(/\.icon-([a-z0-9-]+):before\s*\{\s*content:\s*"\\(e[0-9a-f]{3})"/g)]
   .map((m) => parseInt(m[2], 16));
@@ -54,7 +55,18 @@ for (let i = 0; i < ttf.readUInt16BE(cmap + 2); i++) {
   const pid = ttf.readUInt16BE(rec), eid = ttf.readUInt16BE(rec + 2);
   const sub = cmap + ttf.readUInt32BE(rec + 4);
   const fmt = ttf.readUInt16BE(sub);
-  if (fmt !== 4 || (pid !== 3 && pid !== 0)) continue;
+  if (pid !== 3 && pid !== 0) continue;
+  if (fmt === 12) {
+    const groups = ttf.readUInt32BE(sub + 12);
+    for (let g = 0; g < groups; g++) {
+      const go = sub + 16 + g * 12;
+      const start = ttf.readUInt32BE(go);
+      const end = ttf.readUInt32BE(go + 4);
+      for (let c = start; c <= end && c <= 0xffff; c++) covered.add(c);
+    }
+    continue;
+  }
+  if (fmt !== 4) continue;
   const segCount = ttf.readUInt16BE(sub + 6) / 2;
   const endStart = sub + 14;
   const startStart = endStart + segCount * 2 + 2;

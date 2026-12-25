@@ -31,7 +31,7 @@ function readAssignedCodepoints() {
   return assigned;
 }
 
-function assignCodepoints(names, assigned) {
+function assignCodepoints(names) {
   const known = readAssignedCodepoints();
   const result = new Map();
   let next = known.size ? Math.max(...known.values()) + 1 : 0xe900;
