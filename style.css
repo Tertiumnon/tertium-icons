@@ -1,10 +1,10 @@
 @font-face {
   font-family: 'tertium.icons';
-  src:  url('fonts/tertium.icons.eot?663681');
-  src:  url('fonts/tertium.icons.eot?663681#iefix') format('embedded-opentype'),
-    url('fonts/tertium.icons.ttf?663681') format('truetype'),
-    url('fonts/tertium.icons.woff?663681') format('woff'),
-    url('fonts/tertium.icons.svg?663681#tertium.icons') format('svg');
+  src:  url('fonts/tertium.icons.eot?d9e946');
+  src:  url('fonts/tertium.icons.eot?d9e946#iefix') format('embedded-opentype'),
+    url('fonts/tertium.icons.ttf?d9e946') format('truetype'),
+    url('fonts/tertium.icons.woff?d9e946') format('woff'),
+    url('fonts/tertium.icons.svg?d9e946#tertium.icons') format('svg');
   font-weight: normal;
   font-style: normal;
 }

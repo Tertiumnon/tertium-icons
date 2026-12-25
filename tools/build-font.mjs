@@ -71,6 +71,33 @@ function toByteArray(buf) {
   return buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength);
 }
 
+// svg2ttf stamps head.created/head.modified with the current time; zero them and
+// fix the head checksum so repeated builds produce byte-identical fonts.
+function makeTtfDeterministic(path) {
+  const buf = readFileSync(path);
+  const numTables = buf.readUInt16BE(4);
+  for (let i = 0; i < numTables; i++) {
+    const rec = 12 + i * 16;
+    if (buf.toString('latin1', rec, rec + 4) !== 'head') continue;
+    const len = buf.readUInt32BE(rec + 12);
+    const off = buf.readUInt32BE(rec + 8);
+    buf.writeBigUInt64BE(0n, off + 20); // created
+    buf.writeBigUInt64BE(0n, off + 28); // modified
+    const adj = buf.readUInt32BE(off + 8);
+    buf.writeUInt32BE(0, off + 8); // checksumAdjustment must be zero while summing
+    let sum = 0;
+    for (let o = 0; o < len; o += 4) {
+      let word = 0;
+      for (let b = 0; b < 4 && o + b < len; b++) word = (word << 8) | buf[off + o + b];
+      sum = (sum + word) >>> 0;
+    }
+    buf.writeUInt32BE(sum, off + 8);
+    buf.writeUInt32BE(sum, rec + 4); // directory checksum for head
+    if (adj !== sum) console.warn('note: head checksum adjusted');
+  }
+  writeFileSync(path, buf);
+}
+
 function writeStyleCss(codepoints) {
   const ttf = readFileSync(join(fontsDir, `${FONT_NAME}.ttf`));
   const suffix = createHash('sha256').update(ttf).digest('hex').slice(0, 6);
@@ -191,6 +218,7 @@ async function main() {
 
   const ttfPath = join(fontsDir, `${FONT_NAME}.ttf`);
   execFileSync(process.execPath, [join(root, 'node_modules', 'svg2ttf', 'svg2ttf.js'), svgFontPath, ttfPath]);
+  makeTtfDeterministic(ttfPath);
 
   const ttf = readFileSync(ttfPath);
   const ab = toByteArray(ttf);
