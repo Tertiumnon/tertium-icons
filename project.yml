@@ -1,25 +1,17 @@
 type: icon-set
+slug: tertium-icons
+listed_on:
+  - https://tertiumnon.github.io
 display_name:
-  en: Tertium Icons
+  en: "Tertium Icons"
 summary:
-  en: Free svg and font icons by Vit Tertiumnon
-keywords:
-  - icons
-  - svg
-  - font
-status: beta
+  en: "Free SVG and font icons."
 languages:
   - en
 default_language: en
 team:
-  - name: Vit Tertiumnon
+  - name: Vitalii Balabanov
     roles:
       - owner
       - developer
-platforms:
-  npm:
-    settings:
-      name: "@tertium/icons"
-distribution:
-  - npm
-data_collected: none
+    github: Tertiumnon
