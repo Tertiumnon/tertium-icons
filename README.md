@@ -17,7 +17,8 @@ bun run test    # verify the generated font
 ## Sources
 
 Original icons by Tertiumnon. The 2020+ additions are derived from
-[line-awesome](https://github.com/icons8/line-awesome) (MIT).
+[line-awesome](https://github.com/icons8/line-awesome) 1.3.0 (MIT); its license
+text is bundled in [licenses/line-awesome.md](licenses/line-awesome.md).
 
 ## Support
 
