@@ -4,9 +4,12 @@
   "description": "Free svg and font icons by Vit Tertiumnon",
   "main": "demo.html",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "changelog": "npx @tertium/gith changelog",
-    "release:patch": "npx @tertium/gith release --patch"
+    "build": "bun tools/build-font.mjs",
+    "test": "bun tools/check-font.mjs",
+    "changelog": "bunx @tertium/gith changelog",
+    "release:patch": "bunx @tertium/gith release --patch",
+    "release:minor": "bunx @tertium/gith release --minor",
+    "release:major": "bunx @tertium/gith release --major"
   },
   "repository": {
     "type": "git",
@@ -16,10 +19,19 @@
     "icons",
     "fonts"
   ],
-  "author": "Vit Tertiumnon",
+  "author": {
+    "name": "Vit Tertiumnon",
+    "email": "tertiumnon@gmail.com",
+    "url": "https://tertiumnon.github.io"
+  },
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/Tertiumnon/tertium-icons/issues"
   },
-  "homepage": "https://github.com/Tertiumnon/tertium-icons"
+  "homepage": "https://github.com/Tertiumnon/tertium-icons",
+  "devDependencies": {
+    "fonteditor-core": "^2.6.3",
+    "svg2ttf": "^6.1.0",
+    "svgicons2svgfont": "^16.0.0"
+  }
 }
