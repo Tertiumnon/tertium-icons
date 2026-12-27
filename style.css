@@ -1,10 +1,10 @@
 @font-face {
   font-family: 'tertium.icons';
-  src:  url('fonts/tertium.icons.eot?d9e946');
-  src:  url('fonts/tertium.icons.eot?d9e946#iefix') format('embedded-opentype'),
-    url('fonts/tertium.icons.ttf?d9e946') format('truetype'),
-    url('fonts/tertium.icons.woff?d9e946') format('woff'),
-    url('fonts/tertium.icons.svg?d9e946#tertium.icons') format('svg');
+  src:  url('fonts/tertium.icons.eot?9c1690');
+  src:  url('fonts/tertium.icons.eot?9c1690#iefix') format('embedded-opentype'),
+    url('fonts/tertium.icons.ttf?9c1690') format('truetype'),
+    url('fonts/tertium.icons.woff?9c1690') format('woff'),
+    url('fonts/tertium.icons.svg?9c1690#tertium.icons') format('svg');
   font-weight: normal;
   font-style: normal;
 }
@@ -198,18 +198,6 @@
 .icon-tertium-archway:before {
   content: "\e939";
 }
-.icon-tertium-arrow-alt-circle-down:before {
-  content: "\e93a";
-}
-.icon-tertium-arrow-alt-circle-left:before {
-  content: "\e93b";
-}
-.icon-tertium-arrow-alt-circle-right:before {
-  content: "\e93c";
-}
-.icon-tertium-arrow-alt-circle-up:before {
-  content: "\e93d";
-}
 .icon-tertium-arrow-circle-down:before {
   content: "\e93e";
 }
@@ -389,9 +377,6 @@
 }
 .icon-tertium-bookmark:before {
   content: "\e979";
-}
-.icon-tertium-border-all:before {
-  content: "\e97a";
 }
 .icon-tertium-border-none:before {
   content: "\e97b";
@@ -1641,9 +1626,6 @@
 .icon-tertium-map-marked:before {
   content: "\eb1a";
 }
-.icon-tertium-map-marked-alt:before {
-  content: "\eb1b";
-}
 .icon-tertium-map-marker-alt:before {
   content: "\eb1c";
 }
@@ -1658,9 +1640,6 @@
 }
 .icon-tertium-mars-double:before {
   content: "\eb20";
-}
-.icon-tertium-mars-stroke:before {
-  content: "\eb21";
 }
 .icon-tertium-mars-stroke-h:before {
   content: "\eb22";
@@ -2882,4 +2861,52 @@
 }
 .icon-tertium-yin-yang:before {
   content: "\ecb8";
+}
+.icon-tertium-battery-alert:before {
+  content: "\ecb9";
+}
+.icon-tertium-battery-charging-full:before {
+  content: "\ecba";
+}
+.icon-tertium-battery-low:before {
+  content: "\ecbb";
+}
+.icon-tertium-battery-unknown:before {
+  content: "\ecbc";
+}
+.icon-tertium-bluetooth:before {
+  content: "\ecbd";
+}
+.icon-tertium-bluetooth-disabled:before {
+  content: "\ecbe";
+}
+.icon-tertium-cast:before {
+  content: "\ecbf";
+}
+.icon-tertium-cast-connected:before {
+  content: "\ecc0";
+}
+.icon-tertium-headphones:before {
+  content: "\ecc1";
+}
+.icon-tertium-monitor:before {
+  content: "\ecc2";
+}
+.icon-tertium-power:before {
+  content: "\ecc3";
+}
+.icon-tertium-settings:before {
+  content: "\ecc4";
+}
+.icon-tertium-speaker:before {
+  content: "\ecc5";
+}
+.icon-tertium-usb:before {
+  content: "\ecc6";
+}
+.icon-tertium-volume-off:before {
+  content: "\ecc7";
+}
+.icon-tertium-wifi-off:before {
+  content: "\ecc8";
 }
